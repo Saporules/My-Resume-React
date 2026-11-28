@@ -118,7 +118,7 @@ const en = {
   leadership: {
     label: 'Leadership',
     bullets: [
-      'Mentored 3 semi-senior developers, all of whom advanced in seniority.',
+      'Experienced working with junior developers, helping them sharpen their skills and critical thinking.',
       'Hire and evaluate engineering candidates; assemble project teams.',
       'Daily working English with US, European and Indian stakeholders; experienced translating technical constraints for non-technical audiences and mediating between design, engineering and business.',
     ],

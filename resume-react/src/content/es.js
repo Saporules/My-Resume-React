@@ -118,7 +118,7 @@ const es = {
   leadership: {
     label: 'Liderazgo',
     bullets: [
-      'Mentoré a 3 desarrolladores semi-senior; los 3 subieron de nivel.',
+      'Experiencia trabajando con desarrolladores más jóvenes, ayudándoles a mejorar sus habilidades y su pensamiento crítico.',
       'Contrato y evalúo candidatos de ingeniería; armo equipos de proyecto.',
       'Inglés de trabajo diario con stakeholders de EE. UU., Europa e India; experiencia traduciendo restricciones técnicas para audiencias no técnicas y mediando entre diseño, ingeniería y negocio.',
     ],
