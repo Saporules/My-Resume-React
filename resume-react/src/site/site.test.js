@@ -26,7 +26,8 @@ test('the Apache config forces HTTPS and sends the core security headers', () =>
   ]) {
     expect(htaccess).toContain(`Header always set ${header}`);
   }
-  expect(htaccess).toContain('https://api.web3forms.com');
+  // The contact form posts to contact.php on this same host
+  expect(htaccess).toContain("connect-src 'self';");
 });
 
 test('robots.txt points crawlers at the sitemap', () => {

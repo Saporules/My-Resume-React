@@ -19,15 +19,13 @@ All copy lives in `src/content/`:
 
 ## Contact form
 
-The form posts to [Web3Forms](https://web3forms.com). Create an access key for the
-inbox that should receive messages, then:
+The form posts to `public/contact.php`, which ships inside `dist/` and mails each
+message with PHP's `mail()`. The recipient (`TO`) and sender (`FROM`) are constants
+at the top of that file; keep `FROM` on the site's own domain so the mail is not
+flagged as spoofed. No API key or `.env` file is needed.
 
-```bash
-cp .env.example .env
-# set VITE_WEB3FORMS_KEY=<your key>
-```
-
-The key is baked into the build, so set it before `npm run build`.
+`npm run dev` and `npm run preview` do not run PHP, so sending only works on the
+server (or any local PHP server pointed at `dist/`).
 
 ## Security headers
 
@@ -42,10 +40,10 @@ to the matching CSP directive or the browser will block it.
 ## Release checklist
 
 1. `public/Asaf_Lopez_CV.pdf` exists and is the current CV.
-2. `.env` has the real `VITE_WEB3FORMS_KEY`.
-3. `npm test` passes, then `npm run build`.
-4. `npm run preview`, send a test message, confirm it lands in the inbox (not spam) with reply-to set to the sender.
-5. Upload the **contents** of `dist/` to `public_html` on Banahosting (cPanel File Manager or FTP),
+2. `npm test` passes, then `npm run build`.
+3. Upload the **contents** of `dist/` to `public_html` on Banahosting (cPanel File Manager or FTP),
    including the hidden `.htaccess` (enable "Show Hidden Files" in File Manager).
-6. Open `http://asaflopez.com` and confirm it redirects to `https://`; check the headers at
+4. Send a test message from the live site and confirm it lands in the inbox (not spam)
+   with reply-to set to the sender.
+5. Open `http://asaflopez.com` and confirm it redirects to `https://`; check the headers at
    [securityheaders.com](https://securityheaders.com/?q=asaflopez.com).

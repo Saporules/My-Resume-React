@@ -12,12 +12,10 @@ const sendButton = () => screen.getByRole('button', { name: new RegExp(`${en.con
 
 beforeEach(() => {
   localStorage.setItem('lang', 'en');
-  vi.stubEnv('VITE_WEB3FORMS_KEY', 'test-key');
   render(<LanguageProvider><Contact /></LanguageProvider>);
 });
 
 afterEach(() => {
-  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
 
@@ -47,7 +45,7 @@ test('disables sending while in flight, then confirms and clears the form', asyn
   fireEvent.click(sendButton());
   expect(fetchMock).toHaveBeenCalledTimes(1);
 
-  resolve({ ok: true, json: async () => ({ success: true }) });
+  resolve({ ok: true, json: async () => ({ ok: true }) });
   expect(await screen.findByText(en.contact.success)).toBeInTheDocument();
   expect(screen.getByLabelText(en.contact.nameLabel)).toHaveValue('');
 });

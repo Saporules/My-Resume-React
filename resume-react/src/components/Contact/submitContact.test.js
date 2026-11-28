@@ -4,50 +4,48 @@ const input = { name: 'Ana Recruiter', email: 'ana@example.com', message: 'Hi As
 const respond = (body, ok = true) => vi.fn().mockResolvedValue({ ok, json: async () => body });
 
 describe('submitContact', () => {
-  test('posts the message to Web3Forms and reports success', async () => {
-    const fetchImpl = respond({ success: true });
-    await expect(submitContact(input, { accessKey: 'key-123', fetchImpl })).resolves.toEqual({ ok: true });
+  test('posts the message to contact.php as form fields and reports success', async () => {
+    const fetchImpl = respond({ ok: true });
+    await expect(submitContact(input, { fetchImpl })).resolves.toEqual({ ok: true });
 
     const [url, init] = fetchImpl.mock.calls[0];
-    expect(url).toBe('https://api.web3forms.com/submit');
+    expect(url).toBe('/contact.php');
     expect(init.method).toBe('POST');
-    const body = JSON.parse(init.body);
-    expect(body).toMatchObject({
-      access_key: 'key-123',
+    expect(init.headers).toEqual({ Accept: 'application/json' });
+    expect(Object.fromEntries(init.body)).toEqual({
       name: 'Ana Recruiter',
       email: 'ana@example.com',
       message: 'Hi Asaf',
-      replyto: 'ana@example.com',
     });
-    expect(body).not.toHaveProperty('botcheck');
-    expect(body.subject).toContain('Ana Recruiter');
   });
 
   test('sends the honeypot only when a bot ticked it', async () => {
-    const fetchImpl = respond({ success: true });
-    await submitContact({ ...input, botcheck: true }, { accessKey: 'k', fetchImpl });
-    expect(JSON.parse(fetchImpl.mock.calls[0][1].body).botcheck).toBe(true);
+    const fetchImpl = respond({ ok: true });
+    await submitContact({ ...input, botcheck: true }, { fetchImpl });
+    expect(fetchImpl.mock.calls[0][1].body.get('botcheck')).toBe('1');
   });
 
-  test('reports failure when Web3Forms says success: false', async () => {
-    const fetchImpl = respond({ success: false });
-    await expect(submitContact(input, { accessKey: 'k', fetchImpl })).resolves.toEqual({ ok: false });
+  test('reports failure when the script says ok: false', async () => {
+    const fetchImpl = respond({ ok: false });
+    await expect(submitContact(input, { fetchImpl })).resolves.toEqual({ ok: false });
   });
 
   test('reports failure on a non-OK HTTP response', async () => {
-    const fetchImpl = respond({ success: true }, false);
-    await expect(submitContact(input, { accessKey: 'k', fetchImpl })).resolves.toEqual({ ok: false });
+    const fetchImpl = respond({ ok: true }, false);
+    await expect(submitContact(input, { fetchImpl })).resolves.toEqual({ ok: false });
+  });
+
+  test('reports failure when the response is not JSON (PHP not running)', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => { throw new SyntaxError('Unexpected token <'); },
+    });
+    await expect(submitContact(input, { fetchImpl })).resolves.toEqual({ ok: false });
   });
 
   test('reports failure when the network request rejects', async () => {
     const fetchImpl = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
-    await expect(submitContact(input, { accessKey: 'k', fetchImpl })).resolves.toEqual({ ok: false });
-  });
-
-  test('does not call the network without an access key', async () => {
-    const fetchImpl = vi.fn();
-    await expect(submitContact(input, { accessKey: '', fetchImpl })).resolves.toEqual({ ok: false });
-    expect(fetchImpl).not.toHaveBeenCalled();
+    await expect(submitContact(input, { fetchImpl })).resolves.toEqual({ ok: false });
   });
 });
 

@@ -36,10 +36,7 @@ const Contact = () => {
 
     inFlight.current = true;
     setStatus('sending');
-    const { ok } = await submitContact(
-      { ...values, botcheck },
-      { accessKey: import.meta.env.VITE_WEB3FORMS_KEY }
-    );
+    const { ok } = await submitContact({ ...values, botcheck });
     inFlight.current = false;
     setStatus(ok ? 'success' : 'error');
     if (ok) setValues(EMPTY);
