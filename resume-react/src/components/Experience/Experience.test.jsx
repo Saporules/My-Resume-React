@@ -17,6 +17,13 @@ test('Globant shows its three client engagements', () => {
   expect(screen.getByText('Global Biotech & Pharmaceutical Company (NDA)')).toBeInTheDocument();
 });
 
+test('The Web Factory is shown as a current role with its automation work', () => {
+  expect(screen.getByText('Oct 2025 – Present')).toBeInTheDocument();
+  expect(
+    screen.getByText('Implement multi-functional platforms that automate processes for small and medium-sized businesses.')
+  ).toBeInTheDocument();
+});
+
 test('each role shows its dates', () => {
   expect(screen.getByText('Mar 2026 – Present')).toBeInTheDocument();
   expect(screen.getByText('2017 – 2025')).toBeInTheDocument();

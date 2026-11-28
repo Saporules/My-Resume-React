@@ -27,6 +27,10 @@ const Earlier = () => {
           <p>{education.degree}, {education.date}</p>
         </div>
         <div>
+          <h3>{earlier.studyingLabel}</h3>
+          <p>{earlier.studying}</p>
+        </div>
+        <div>
           <h3>{earlier.languagesLabel}</h3>
           <p>{earlier.languages}</p>
         </div>
